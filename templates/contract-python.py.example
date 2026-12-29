@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+"""契约测试模板：复制为 test_<主题>_contract.py 后替换主题与真实入口调用。"""
+import json
+from pathlib import Path
+import unittest
+
+TOPIC = "<主题>"
+GOLDENS_PATH = Path(__file__).resolve().parent / "goldens" / f"{TOPIC}.json"
+
+
+def deep_approx(actual, expected, eps=1e-6, at="$"):
+    """递归近似比较：数字按 eps，字符串/布尔/null 严格相等。"""
+    if isinstance(expected, bool) or expected is None or isinstance(expected, str):
+        assert actual == expected and type(actual) is type(expected), f"{at} 期望 {expected!r}，实际 {actual!r}"
+        return
+    if isinstance(expected, (int, float)):
+        assert isinstance(actual, (int, float)) and not isinstance(actual, bool), f"{at} 应为数字"
+        assert abs(actual - expected) <= eps, f"{at} 期望 {expected}，实际 {actual}，容差 {eps}"
+        return
+    if isinstance(expected, list):
+        assert isinstance(actual, list), f"{at} 应为数组"
+        assert len(actual) == len(expected), f"{at} 数组长度不一致"
+        for i, item in enumerate(expected):
+            deep_approx(actual[i], item, eps, f"{at}[{i}]")
+        return
+    assert isinstance(actual, dict), f"{at} 应为对象"
+    assert set(actual.keys()) == set(expected.keys()), f"{at} 键集合不一致"
+    for key, value in expected.items():
+        deep_approx(actual[key], value, eps, f"{at}.{key}")
+
+
+class ContractTest(unittest.TestCase):
+    def test_contract_cases(self):
+        data = json.loads(GOLDENS_PATH.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            eps, cases = 1e-6, data
+        else:
+            eps = float(data.get("eps", 1e-6))
+            cases = data.get("cases", [])
+        if not cases:
+            return  # 空 cases 为合法中间状态
+        for index, case in enumerate(cases):
+            with self.subTest(case=case.get("name", str(index))):
+                # TODO: 替换为真实入口：actual = run_contract(case["input"])
+                actual = case["expected"]  # 占位：接入真实调用后删除本行
+                deep_approx(actual, case["expected"], eps)
+
+
+if __name__ == "__main__":
+    unittest.main()

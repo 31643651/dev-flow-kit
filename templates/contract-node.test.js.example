@@ -1,0 +1,53 @@
+'use strict';
+// 契约测试模板：复制为 <主题>.contract.test.js 后替换主题与真实入口调用。
+// 只做输入输出比较断言，不写业务逻辑；goldens 任何变化前必须先写 ADR。
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const TOPIC = '<主题>';
+const goldensPath = path.join(__dirname, 'goldens', `${TOPIC}.json`);
+
+// 读取 goldens：兼容 { eps, cases } 与纯数组两种结构
+function loadGoldens() {
+  const data = JSON.parse(fs.readFileSync(goldensPath, 'utf8'));
+  return {
+    eps: typeof data.eps === 'number' ? data.eps : 1e-6,
+    cases: Array.isArray(data) ? data : (data.cases || []),
+  };
+}
+
+// 递归近似比较：数字按 eps，字符串/布尔/null 严格相等
+function deepApprox(actual, expected, eps = 1e-6, at = '$') {
+  if (typeof expected === 'number') {
+    assert.equal(typeof actual, 'number', `${at} 应为数字`);
+    assert.ok(Math.abs(actual - expected) <= eps, `${at} 期望 ${expected}，实际 ${actual}，容差 ${eps}`);
+    return;
+  }
+  if (expected === null || typeof expected === 'string' || typeof expected === 'boolean') {
+    assert.strictEqual(actual, expected, `${at} 严格相等失败`);
+    return;
+  }
+  if (Array.isArray(expected)) {
+    assert.ok(Array.isArray(actual), `${at} 应为数组`);
+    assert.equal(actual.length, expected.length, `${at} 数组长度不一致`);
+    expected.forEach((item, i) => deepApprox(actual[i], item, eps, `${at}[${i}]`));
+    return;
+  }
+  assert.ok(actual && typeof actual === 'object' && !Array.isArray(actual), `${at} 应为对象`);
+  assert.deepEqual(Object.keys(actual).sort(), Object.keys(expected).sort(), `${at} 键集合不一致`);
+  for (const key of Object.keys(expected)) deepApprox(actual[key], expected[key], eps, `${at}.${key}`);
+}
+
+test(`${TOPIC} 契约用例`, () => {
+  const { eps, cases } = loadGoldens();
+  if (cases.length === 0) return; // 空 cases 为合法中间状态，finish/verify 会提示尚未锚定
+  for (const c of cases) {
+    test(c.name || '未命名用例', () => {
+      // TODO: 替换为真实入口：const actual = runContract(c.input);
+      const actual = c.expected; // 占位：接入真实调用后删除本行
+      deepApprox(actual, c.expected, eps);
+    });
+  }
+});

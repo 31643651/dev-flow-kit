@@ -1,0 +1,16 @@
+{
+  "name": "dev-flow-kit-node",
+  "version": "1.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "dev-flow-kit Node 版：零第三方依赖的开发流程套件",
+  "bin": {
+    "dev-flow": "bin/flow.js"
+  },
+  "scripts": {
+    "test": "node --test selftest/core.test.js selftest/workflow.test.js selftest/tools.test.js selftest/sessions.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

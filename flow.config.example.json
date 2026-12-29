@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "language": "node",
+  "paths": {
+    "tasksDir": "tasks",
+    "currentTaskFile": "CURRENT_TASK.md",
+    "specsDir": "docs/specs",
+    "adrDir": "docs/adr",
+    "testsDir": "test",
+    "contractsDir": "test/contracts",
+    "goldensDir": "test/contracts/goldens",
+    "flowDir": ".flow",
+    "requirementsFile": "docs/flow/requirements.md",
+    "sourceRoots": ["src"]
+  },
+  "commands": {
+    "test": ["{node}", "--test"],
+    "fastTest": [],
+    "uiCheck": []
+  },
+  "docsMap": [
+    {
+      "match": "src/**",
+      "requireChanged": ["docs/changelog.md"],
+      "requiredDocs": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "扩展示例检查",
+      "command": ["{node}", "-e", "process.exit(0)"],
+      "fast": false
+    }
+  ],
+  "intentMap": {
+    "示例主题": ["src/example/"]
+  },
+  "scope": {
+    "allowPaths": ["docs/", "README.md", "AGENTS.md", "CHANGELOG.md", "flow.config.json"]
+  },
+  "behavior": {
+    "deletionThreshold": 10
+  },
+  "archive": {
+    "afterDays": 7
+  },
+  "ledger": {
+    "intentRequiredSince": "2026-10-05"
+  },
+  "audit": {
+    "staleDays": 30,
+    "sharedExceptions": ["common", "shared", "utils", "lib"]
+  },
+  "hooks": {
+    "allowLedgerOnly": false
+  },
+  "run": {
+    "defaultTimeout": 60
+  }
+}

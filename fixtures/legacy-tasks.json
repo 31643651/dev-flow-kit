@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "current": "legacy-active",
+  "tasks": [
+    {
+      "id": "legacy-done",
+      "title": "已完成旧任务",
+      "status": "done",
+      "created": "2026-08-01",
+      "completedAt": "2026-08-15T10:00:00Z",
+      "acceptance": ["验收一", "验收二"],
+      "steps": [
+        { "text": "旧步骤", "done": true, "touches": ["src/a.js"] },
+        { "title": "新步骤", "status": "todo" }
+      ]
+    },
+    {
+      "id": "legacy-active",
+      "title": "进行中旧任务",
+      "status": "in_progress",
+      "created": "2026-09-01",
+      "acceptance": "可直接判定",
+      "steps": [
+        { "text": "旧步骤2", "done": false, "touches": ["src/b.js"] }
+      ],
+      "priority": 2,
+      "relatedBugs": ["B1"]
+    },
+    {
+      "id": "legacy-pending",
+      "title": "待办旧任务",
+      "status": "pending",
+      "created": "2026-09-02",
+      "acceptance": "",
+      "steps": ["字符串步骤"]
+    },
+    {
+      "id": "legacy-done",
+      "title": "重复ID旧任务",
+      "status": "completed",
+      "created": "2026-07-01",
+      "done": true,
+      "acceptance": "重复id改名"
+    }
+  ]
+}

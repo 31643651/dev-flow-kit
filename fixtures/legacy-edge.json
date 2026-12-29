@@ -1,0 +1,20 @@
+{
+  "current": "ghost",
+  "tasks": [
+    {
+      "title": "",
+      "acceptance": null,
+      "created": "not-a-date",
+      "steps": [{ "text": "缺失 id 的步骤" }]
+    },
+    {
+      "id": "../bad",
+      "title": "坏 ID 任务",
+      "status": "weird",
+      "acceptance": 42,
+      "created": "2026-10-01",
+      "done": true,
+      "steps": []
+    }
+  ]
+}
